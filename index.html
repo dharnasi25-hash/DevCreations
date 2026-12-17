@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevCcreations | Digital Art Studio</title>
+<meta name="description" content="Explore original digital art, creative designs, and custom artwork from DevCcreations.">
+<style>
+:root{--ink:#171725;--purple:#7055e8;--pink:#f0a5c9;--paper:#faf8ff;--muted:#69697c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;color:var(--ink);background:var(--paper)}
+header{padding:18px 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #eee}
+.logo{font-weight:900;font-size:1.35rem;letter-spacing:-.7px}.logo span{color:var(--purple)}
+nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem}
+.hero{padding:70px 6% 55px;background:linear-gradient(120deg,#eee9ff,#fff1f7);display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.03;letter-spacing:-2px;margin:12px 0}.hero p{color:var(--muted);font-size:1.1rem;max-width:560px}
+.pill{display:inline-block;border-radius:30px;background:#fff;padding:8px 14px;color:var(--purple);font-weight:700;font-size:.8rem}
+.hero-art{border-radius:28px;min-height:250px;background:radial-gradient(circle at 25% 25%,#f8c8df,transparent 30%),radial-gradient(circle at 70% 70%,#bdb0ff,transparent 35%),linear-gradient(135deg,#7355e8,#28204e);display:flex;align-items:center;justify-content:center;color:white;font-size:2rem;font-weight:900;text-align:center;padding:30px}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:var(--purple);color:white;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.secondary{background:#fff;color:var(--purple);border:1px solid #ddd}
+section{padding:42px 6%}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.sectionhead h2{font-size:2rem;margin:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.filters input,.filters select{padding:11px 13px;border:1px solid #ddd;border-radius:10px;background:white}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product{background:white;border:1px solid #eee;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #17172508}
+.product img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}.product .info{padding:15px}.product h3{margin:0 0 7px}.product p{color:var(--muted);font-size:.9rem;min-height:38px}.price{font-weight:900;color:var(--purple);margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{font-size:.85rem;padding:10px 12px}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border-radius:16px;grid-column:1/-1}
+footer{padding:30px 6%;background:#211b3b;color:#eee;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+#admin{background:#fff;border:1px solid #e7e2f6;border-radius:18px;padding:22px;margin-top:18px}
+#admin form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#admin input,#admin textarea,#admin select{padding:11px;border:1px solid #ddd;border-radius:9px;width:100%}#admin textarea{min-height:80px}#admin .wide{grid-column:1/-1}
+.note{font-size:.86rem;color:var(--muted);line-height:1.5}.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{margin-left:10px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}header{padding:15px 4%}nav a{font-size:.8rem}.hero,section{padding-left:4%;padding-right:4%}#admin form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">DevC<span>creations</span></div><nav><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#admin">Admin</a></nav></header>
+<div class="hero"><div><span class="pill">DIGITAL ART • MADE WITH IMAGINATION</span><h1>Art that feels<br>like <span style="color:var(--purple)">you.</span></h1><p>Discover original digital designs, creative prints, and unique artwork made to brighten your world.</p><a class="btn" href="#gallery">Explore designs ↓</a></div><div class="hero-art">YOUR IDEAS.<br>OUR CREATIVE WORLD.</div></div>
+<section id="gallery"><div class="sectionhead"><h2>Featured designs</h2><span class="note">Browse • Choose • Order</span></div><div class="filters"><input id="search" placeholder="Search designs…" aria-label="Search designs"><select id="category"><option value="">All categories</option></select></div><div id="products" class="grid"></div></section>
+<section id="about"><h2>Welcome to DevCcreations</h2><p style="max-width:720px;color:var(--muted);line-height:1.7">A little creative studio for digital art and thoughtful designs. Find something you love, then contact us to place your order. We can also discuss custom requests.</p></section>
+<section><div class="sectionhead"><h2>Creator dashboard</h2><button class="btn secondary" id="toggleAdmin">Open admin editor</button></div><div id="admin" class="hidden"><p class="note">For secure multi-device editing and permanent online catalog, connect Supabase using the setup guide. This demo editor stores product entries in this browser only; image files should be uploaded to a public storage bucket for reliable live display.</p>
+<form id="productForm"><input id="title" placeholder="Design title" required><input id="price" placeholder="Price (e.g. $12)" required><input id="cat" placeholder="Category (e.g. T-shirts)" required><input id="image" placeholder="Public image URL (https://…)" required><textarea id="desc" class="wide" placeholder="Short description" required></textarea><input id="paypal" placeholder="PayPal payment link (optional)"><button class="btn wide" type="submit">Add design to gallery</button></form><p class="note">Important: this browser-only editor does not publish new entries to every visitor. Follow README to activate Supabase backend. WhatsApp number and PayPal link are set in <code>config.js</code>.</p></div></section>
+<footer><div><strong>DevCcreations</strong><br><span class="note" style="color:#c7c1df">Digital art • Creative designs</span></div><div>Orders & enquiries via WhatsApp</div></footer>
+<script src="config.js"></script>
+<script>
+const cfg=window.DEVCC_CONFIG||{whatsapp:"",paypal:""};
+const starter=[
+ {id:"1",title:"Dreamy Abstract",category:"Digital Art",price:"$8",description:"A vibrant abstract artwork for your creative space.",image:"https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=900&q=85",paypal:""},
+ {id:"2",title:"Floral Mood",category:"Wall Art",price:"$10",description:"A delicate floral-inspired digital design.",image:"https://images.unsplash.com/photo-149 gul?auto=format&fit=crop&w=900&q=85",paypal:""},
+ {id:"3",title:"Cosmic Colors",category:"Digital Art",price:"$9",description:"Colorful cosmic vibes with a modern feel.",image:"https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?auto=format&fit=crop&w=900&q=85",paypal:""}
+];
+// valid fallback image replaces invalid placeholder
+starter[1].image="https://images.unsplash.com/photo-1490715877954-6d5d2d8a3f6e?auto=format&fit=crop&w=900&q=85";
+let products=JSON.parse(localStorage.getItem("devcc_products")||"null")||starter;
+function save(){localStorage.setItem("devcc_products",JSON.stringify(products))}
+function render(){let s=document.getElementById("search").value.toLowerCase(),c=document.getElementById("category").value;
+let cats=[...new Set(products.map(p=>p.category))];let sel=document.getElementById("category"),old=sel.value;sel.innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join("");sel.value=cats.includes(old)?old:"";
+let list=products.filter(p=>(!s||(p.title+" "+p.description+" "+p.category).toLowerCase().includes(s))&&(!sel.value||p.category===sel.value));
+document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='https://placehold.co/700x700/eee9ff/7055e8?text=DevCcreations'"><div class="info"><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="price">${esc(p.price)}</div><div class="actions"><a class="btn" target="_blank" rel="noopener" href="${waLink(p)}">Order on WhatsApp</a>${(p.paypal||cfg.paypal)?`<a class="btn secondary" target="_blank" rel="noopener" href="${esc(p.paypal||cfg.paypal)}">Pay with PayPal</a>`:""}</div></div></article>`).join(""):'<div class="empty">No designs found. Please check back soon!</div>'}
+function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function waLink(p){let msg=`Hello DevCcreations! I would like to order: ${p.title} (${p.price}). Please share order details.`;return `https://wa.me/${String(cfg.whatsapp||"").replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`}
+document.getElementById("search").addEventListener("input",render);document.getElementById("category").addEventListener("change",render);
+document.getElementById("toggleAdmin").onclick=()=>document.getElementById("admin").classList.toggle("hidden");
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();products.unshift({id:Date.now().toString(),title:title.value,price:price.value,category:cat.value,image:image.value,description:desc.value,paypal:paypal.value});save();e.target.reset();render();alert("Design added in this browser. For public live publishing, configure Supabase as described in README.");});
+render();
+</script>
+</body></html>
